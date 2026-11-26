@@ -1,0 +1,10 @@
+# 第三方工具包（xmir-patcher 自带 Python 运行时，283MB，不入库）
+router-fw/tools/
+
+# 真实凭据，永不入库
+**/portal-cookie.txt
+**/*cookie*.local
+
+# 编译/缓存产物
+*.pyc
+__pycache__/

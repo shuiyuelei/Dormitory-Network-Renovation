@@ -1,0 +1,7 @@
+*.bin binary
+*.fip binary
+*.itb binary
+*.7z binary
+*.ps1 text eol=crlf
+*.sh text eol=lf
+*.md text
