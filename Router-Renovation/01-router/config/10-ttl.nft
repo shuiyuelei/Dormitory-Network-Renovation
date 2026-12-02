@@ -1,3 +1,0 @@
-chain mangle_postrouting {
-    oifname "wan" ip ttl set 64
-}
