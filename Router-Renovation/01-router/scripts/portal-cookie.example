@@ -1,0 +1,4 @@
+# 复制为 /etc/portal-cookie.txt，chmod 600
+# 内容从浏览器 F12 里任意一条 selfservice 请求的 Cookie 头复制。
+# 里面含加密后的口令，绝不入库、不外传。
+Cookie: JSESSIONID=<32位十六进制>; rmbUser=true; userName=<学号>; passWord=<加密串>; oldpassWord=<加密串>
