@@ -14,6 +14,7 @@
 | WAN 协议 | DHCP client | 11-30 |
 | LAN | `192.168.1.1/24` | 11-29 |
 | IPv6 | 删除 wan6；lan 的 RA / DHCPv6 / NDP 全 disabled | 11-30 |
+| **时区** | **`CST-8` / `Asia/Shanghai`** | **12-14** |
 | dnsmasq 上游 | `114.114.114.114`（不可达）+ `<CAMPUS_DNS>`（唯一可用） | — |
 
 ## 已废弃
