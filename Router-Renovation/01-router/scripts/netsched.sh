@@ -29,15 +29,16 @@ if [ "$H" = "6" ] && [ $((MINS % 60)) -lt 5 ]; then
   exit 0
 fi
 
-# 3) daytime health check + auto kick (07:00-23:59, plus 00:00)
-#    two consecutive failures (10 min) before touching anything
-if [ "$H" -ge 7 ] || [ "$H" -eq 0 ]; then
-  if curl -s -o /dev/null --max-time 8 https://www.baidu.com; then
+# 3) daytime health check + auto kick (07:00-23:59 only)
+#    three consecutive failures (15 min) before touching anything
+if [ "$H" -ge 7 ]; then
+  #	--resolve pins the IP so a dead DNS upstream cannot fake a outage
+  if curl -s -o /dev/null --max-time 10 --resolve www.baidu.com:443:223.109.82.212 https://www.baidu.com; then
     echo 0 > /tmp/nf
   else
     n=$(( $(cat /tmp/nf 2>/dev/null || echo 0) + 1 ))
     echo $n > /tmp/nf
-    if [ "$n" -ge 2 ]; then
+    if [ "$n" -ge 3 ]; then
       logger -t netsched "wan dead x$n, kick"
       /etc/portal-kick.sh
       echo 0 > /tmp/nf
